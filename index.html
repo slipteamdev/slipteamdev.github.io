@@ -9,24 +9,24 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Forum&family=Sniglet:wght@400;800&family=Titan+One&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/x-icon" href="assets/images/logos/pfp.png">
+    <link rel="icon" type="image/png" href="assets/images/logos/pfp.png">
 </head>
 
 <body>
     <!-- Barra superior de progreso de lectura -->
-    <div id="scroll-progress"></div>
+    <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- Navegación -->
     <header>
         <a href="#inicio" class="logo">
-            <img src="assets/images/logos/pfp.png" alt="Logo de Slip Team" width="50" height="auto">
+            <img src="assets/images/logos/pfp.png" alt="Logo de Slip Team" width="46">
             <span class="brand-name"><span class="c-coral">S</span><span class="c-teal">L</span><span class="c-gold">I</span><span class="c-orange">P</span> TEAM</span>
         </a>
-        <div class="menu-toggle" id="mobile-menu" aria-label="Abrir menú" role="button" tabindex="0">
+        <button type="button" class="menu-toggle" id="mobile-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
             <span class="bar"></span>
             <span class="bar"></span>
             <span class="bar"></span>
-        </div>
+        </button>
         <nav id="nav-menu" aria-label="Principal">
             <a class="btn-navigation" href="#inicio">Inicio</a>
             <a class="btn-navigation" href="#juego">Split Lands</a>
@@ -46,67 +46,76 @@
             <div class="hero-overlay"></div>
 
             <div class="contenido-banner revelar">
-                <video src="assets/videos/logo_name.webm" class="logo-video solo-desktop" autoplay muted playsinline></video>
+                <video class="logo-video solo-desktop" autoplay muted playsinline poster="assets/images/logos/name.png" aria-label="Logo animado de Split Lands - Slip Team">
+                    <source src="assets/videos/logo_name.webm" type="video/webm">
+                    <!-- Si exportas una versión MP4 para Safari, descomenta la siguiente línea:
+                    <source src="assets/videos/logo_name.mp4" type="video/mp4"> -->
+                </video>
                 <img src="assets/images/logos/name.png" alt="Split Lands - Slip Team" class="logo-movil-transparente solo-movil">
 
-                <h2><b>Diversión, caos y pasión por crear experiencias únicas</b></h2>
-                <p class="hero-sub">Dos ecosistemas enfrentados. 3 minutos de reloj. ¡Pinta el 90% del mapa y demuestra qué bioma manda!</p>
+                <h1 class="hero-tagline">Diversión, caos y pasión por crear experiencias únicas</h1>
+                <p class="hero-sub">Dos ecosistemas enfrentados. 3 minutos de reloj. Pinta el 90% del mapa y demuestra qué bioma manda.</p>
                 <div class="hero-cta-group">
-                    <a href="#demo" class="btn-demo">¡JUGAR LA DEMO AHORA!</a>
-                    <a href="#marketing" class="btn-secundario">Marketing</a>
+                    <a href="#demo" class="btn-demo">¡Jugar la demo ahora!</a>
+                    <a href="#galeria" class="btn-secundario">Conoce el juego</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- 2. NUESTRO JUEGO -->
-    <section id="juego" class="seccion-oscura" style="background-image: url('assets/images/backgrounds/forest.jpg');">
+    <section id="juego" class="seccion-ilustrada" style="background-image: url('assets/images/backgrounds/forest.jpg');">
         <div class="seccion-overlay"></div>
         <div class="contenedor-seccion">
-            <h1 class="revelar">Split Lands</h1>
-            <p class="lead-seccion revelar">Una misteriosa energía ha alterado las fronteras del planeta. ¡Expande tu hábitat antes de que se agote el tiempo!</p>
+            <h2 class="titulo-seccion revelar">Split Lands</h2>
+            <p class="lead-seccion revelar">Una misteriosa energía ha alterado las fronteras del planeta. Expande tu hábitat antes de que se agote el tiempo.</p>
 
             <!-- ZONA DE DEMO JUGABLE -->
             <div id="demo" class="demo-container revelar">
-                <span class="badge-tarjeta">VERSIÓN BETA</span>
-                <h3 class="subtitulo" style="margin-top: 10px;">¡Juega la Demo de Split Lands!</h3>
-                <p>Prueba nuestra versión jugable directamente en el navegador o desde nuestra página oficial de Itch.io.</p>
+                <span class="badge-estado">VERSIÓN BETA</span>
+                <h3 class="demo-titulo">¡Juega la Demo de Split Lands!</h3>
+                <p class="demo-texto">Prueba nuestra versión jugable directamente en el navegador o desde nuestra página oficial de Itch.io.</p>
 
-                <!-- Ventana del juego -->
                 <div class="marco-juego">
-                    <iframe frameborder="0" src="https://itch.io/embed-upload/20743978?color=264653" allowfullscreen="" ><a href="https://slipteam.itch.io/split-lands">Play Split Lands on itch.io</a></iframe>
+                    <iframe class="iframe-juego" src="https://itch.io/embed-upload/20743978?color=264653" title="Demo jugable de Split Lands en Itch.io" allowfullscreen>
+                        <a href="https://slipteam.itch.io/split-lands">Play Split Lands on itch.io</a>
+                    </iframe>
                 </div>
-            <br>
-            <a href="https://slipteam.itch.io/split-lands" target="_blank" rel="noopener" class="btn-demo">▶ JUGAR AHORA EN ITCH.IO</a>
+
+                <div class="demo-accion">
+                    <a href="https://slipteam.itch.io/split-lands" target="_blank" rel="noopener noreferrer" class="btn-demo">▶ Jugar ahora en Itch.io</a>
+                </div>
             </div>
 
-            <!-- Esquema de Controles -->
-            <div class="panel-controles revelar">
-                <h3>Esquemas de Control Accesibles</h3>
-                <p>El juego detecta automáticamente si hay mandos conectados. Además, en teclado <strong>invertimos el orden de teclas en Arrows</strong> respecto a WASD para que ambos jugadores utilicen exactamente los mismos dedos de la mano.</p>
-                <div class="selector-esquema">
-                    <button class="esquema-btn active" data-esquema="wasd">Jugador Teclado (WASD)</button>
-                    <button class="esquema-btn" data-esquema="arrows">Jugador Teclado (Arrows)</button>
-                    <button class="esquema-btn" data-esquema="gamepad">Mando (Gamepad)</button>
+            <!-- Esquema de Controles plegable -->
+            <details class="panel-controles-details revelar">
+                <summary>Ver esquemas de control accesibles (WASD · Flechas · Mando)</summary>
+                <div class="panel-controles-body">
+                    <p>El juego detecta automáticamente si hay mandos conectados. Además, en teclado <strong>invertimos el orden de teclas en Arrows</strong> respecto a WASD para que ambos jugadores utilicen exactamente los mismos dedos de la mano.</p>
+                    <div class="selector-esquema" role="group" aria-label="Selector de esquema de control">
+                        <button type="button" class="esquema-btn active" data-esquema="wasd" aria-pressed="true">Teclado (WASD)</button>
+                        <button type="button" class="esquema-btn" data-esquema="arrows" aria-pressed="false">Teclado (Arrows)</button>
+                        <button type="button" class="esquema-btn" data-esquema="gamepad" aria-pressed="false">Mando (Gamepad)</button>
+                    </div>
+                    <div class="mapa-teclas" id="mapa-teclas">
+                        <div class="tecla-box"><span class="tecla-k" id="ctrl-mov">W A S D</span><small>Movimiento</small></div>
+                        <div class="tecla-box"><span class="tecla-k" id="ctrl-bas">Tecla F</span><small>Básica / Coger y Lanzar Objeto</small></div>
+                        <div class="tecla-box"><span class="tecla-k" id="ctrl-esp">Tecla G</span><small>Habilidad Especial</small></div>
+                        <div class="tecla-box"><span class="tecla-k" id="ctrl-ult">Tecla H</span><small>Habilidad Definitiva (Ulti)</small></div>
+                        <div class="tecla-box"><span class="tecla-k" id="ctrl-pau">Espacio</span><small>Pausa Común</small></div>
+                    </div>
                 </div>
-                <div class="mapa-teclas" id="mapa-teclas">
-                    <div class="tecla-box"><span class="tecla-k" id="ctrl-mov">W A S D</span><small>Movimiento</small></div>
-                    <div class="tecla-box"><span class="tecla-k" id="ctrl-bas">Tecla F</span><small>Básica / Coger y Lanzar Objeto</small></div>
-                    <div class="tecla-box"><span class="tecla-k" id="ctrl-esp">Tecla G</span><small>Habilidad Especial</small></div>
-                    <div class="tecla-box"><span class="tecla-k" id="ctrl-ult">Tecla H</span><small>Habilidad Definitiva (Ulti)</small></div>
-                    <div class="tecla-box"><span class="tecla-k" id="ctrl-pau">Espacio</span><small>Pausa Común</small></div>
-                </div>
-            </div>
-            
+            </details>
+
             <!-- CARACTERÍSTICAS PRINCIPALES CON FOTOS -->
-            <h3 class="subtitulo revelar">Características Principales</h3>
+            <h3 id="galeria" class="subtitulo revelar">Características Principales</h3>
             <div class="grid-features-fotos revelar">
                 <article class="feature-foto-card tilt-card">
                     <div class="feature-img-box">
                         <img src="assets/images/screenshots/captura2.png" alt="Invasión Visual de Biomas" class="abrir-popup" data-foto="assets/images/screenshots/captura2.png" data-texto="Invasión Visual de Biomas: La grieta central se desplaza en tiempo real a medida que pintas el suelo.">
-                        <span class="feature-tag">MECÁNICA CENTRAL</span>
                     </div>
                     <div class="feature-body">
+                        <span class="micro-label">Mecánica central</span>
                         <h4>Invasión Visual de Biomas</h4>
                         <p>Cada disparo o habilidad hace que tu ecosistema se coma literalmente el terreno rival en tiempo real.</p>
                     </div>
@@ -115,9 +124,9 @@
                 <article class="feature-foto-card tilt-card">
                     <div class="feature-img-box">
                         <img src="assets/images/screenshots/capturafauna.png" alt="Fauna Repartidora con IA" class="abrir-popup" data-foto="assets/images/screenshots/capturafauna.png" data-texto="Fauna Repartidora: Animales controlados por IA cruzan los biomas entregando recursos y activando eventos como el Pájaro Dorado.">
-                        <span class="feature-tag">IA DINÁMICA</span>
                     </div>
                     <div class="feature-body">
+                        <span class="micro-label">IA dinámica</span>
                         <h4>Fauna Repartidora y Eventos</h4>
                         <p>Animales controlados por IA cruzan el mapa transportando objetos, junto a eventos especiales como el <em>Pájaro Dorado</em>.</p>
                     </div>
@@ -126,9 +135,9 @@
                 <article class="feature-foto-card tilt-card">
                     <div class="feature-img-box">
                         <img src="assets/images/screenshots/captura3.png" alt="Habilidades Únicas por Campeón" class="abrir-popup" data-foto="assets/images/screenshots/captura3.png" data-texto="Habilidades Únicas: Cada representante cuenta con ataque básico contextual, habilidad táctica y Ultimate.">
-                        <span class="feature-tag">4 PERSONAJES</span>
                     </div>
                     <div class="feature-body">
+                        <span class="micro-label">4 personajes</span>
                         <h4>Set de Habilidades Únicas</h4>
                         <p>Cada representante animal domina el mapa con un ataque básico, una habilidad táctica y una <em>Ultimate</em> devastadora.</p>
                     </div>
@@ -136,38 +145,36 @@
 
                 <article class="feature-foto-card tilt-card">
                     <div class="feature-img-box">
-                        <img src="assets/images/screenshots/capturavictoria.png" alt="Sistema de Salud y Aturdimiento" class="abrir-popup" data-foto="assets/images/screenshots/capturavictoria.png" data-texto="Salud y Aturdimiento: Medidor de 3 vidas que al agotarse inmoviliza al rival durante 5 segundos.">
-                        <span class="feature-tag">COMBATE TÁCTICO</span>
+                        <img src="assets/images/screenshots/capturavictoria.png" alt="Sistema de Aturdimiento" class="abrir-popup" data-foto="assets/images/screenshots/capturavictoria.png" data-texto="Aturdimiento al impacto: Cada jugador tiene una sola vida; al recibir un impacto ofensivo, queda aturdido temporalmente sin poder moverse ni usar acciones.">
                     </div>
                     <div class="feature-body">
+                        <span class="micro-label">Combate táctico</span>
                         <h4>Salud y Aturdimiento</h4>
-                        <p>Los jugadores cuentan con 1 vidas; recibe un proyectil ofensivo y tu personaje estará aturdido a merced del rival.</p>
+                        <p>Cada jugador cuenta con 1 sola vida: si te alcanza un objeto o habilidad ofensiva, quedas aturdido unos segundos sin poder moverte ni usar acciones.</p>
                     </div>
                 </article>
             </div>
 
-            <!-- CARRUSEL DE CAPTURAS-->
+            <!-- CARRUSEL DE CAPTURAS -->
             <div class="carrusel-seccion revelar">
-                <h3 class="subtitulo" style="margin-top: 20px;">Galería Interactiva y Capturas del Gameplay</h3>
-                <p>Filtra las capturas por tipo, navega el carrusel o haz clic en la imagen para ampliarla.</p>
+                <h3 class="subtitulo subtitulo-en-bloque">Galería del Gameplay</h3>
+                <p class="texto-suave">Filtra por tipo, navega el carrusel o pulsa cualquier captura para ampliarla.</p>
 
-                <!-- Filtros por tipo -->
-                <div class="filtros-capturas" role="tablist">
-                    <button class="cat-cap-btn active" data-catcap="todas">Todas</button>
-                    <button class="cat-cap-btn" data-catcap="habilidades">Habilidades y Biomas</button>
-                    <button class="cat-cap-btn" data-catcap="personajes">Personajes</button>
-                    <button class="cat-cap-btn" data-catcap="fauna">Interfaces</button>
+                <div class="filtros-capturas" role="group" aria-label="Filtros de capturas">
+                    <button type="button" class="cat-cap-btn active" data-catcap="todas" aria-pressed="true">Todas</button>
+                    <button type="button" class="cat-cap-btn" data-catcap="habilidades" aria-pressed="false">Habilidades y Biomas</button>
+                    <button type="button" class="cat-cap-btn" data-catcap="personajes" aria-pressed="false">Personajes</button>
+                    <button type="button" class="cat-cap-btn" data-catcap="interfaces" aria-pressed="false">Interfaces</button>
                 </div>
 
-                <!-- Visor del Carrusel -->
                 <div class="carrusel-contenedor">
-                    <button class="carrusel-nav prev" id="carrusel-prev" aria-label="Captura anterior">&#10094;</button>
+                    <button type="button" class="carrusel-nav prev" id="carrusel-prev" aria-label="Captura anterior">&#10094;</button>
 
                     <div class="carrusel-viewport">
                         <div class="carrusel-slide active" data-catcap="habilidades">
                             <img src="assets/images/screenshots/captura2.png" alt="Combate y Habilidades en Biomas" class="abrir-popup" data-foto="assets/images/screenshots/captura2.png" data-texto="Habilidades y Biomas: Colisión visual entre el Bioma de la Playa y el Bosque de Sakura separados por la grieta central.">
                             <div class="carrusel-caption">
-                                <span class="cap-badge">HABILIDADES Y BIOMAS</span>
+                                <span class="micro-label">Habilidades y biomas</span>
                                 <h4>Choque de Ecosistemas y Uso de Habilidades en Tiempo Real</h4>
                             </div>
                         </div>
@@ -175,107 +182,103 @@
                         <div class="carrusel-slide" data-catcap="personajes">
                             <img src="assets/images/screenshots/captura3.png" alt="Selección de Personajes 1v1" class="abrir-popup" data-foto="assets/images/screenshots/captura3.png" data-texto="Personajes: Pantalla de selección 1v1 previa al enfrentamiento entre representantes.">
                             <div class="carrusel-caption">
-                                <span class="cap-badge">PERSONAJES</span>
+                                <span class="micro-label">Personajes</span>
                                 <h4>Selector de Campeones 1v1 (Bubble, Robin, Tuqui y Fluflu)</h4>
                             </div>
                         </div>
 
-                        <div class="carrusel-slide" data-catcap="fauna">
-                            <img src="assets/images/screenshots/captura1.png" alt="Menú Principal e Interfaz" class="abrir-popup" data-foto="assets/images/screenshots/captura1.png" data-texto="Fauna e Interfaces: Diseño limpio y colorido del menú principal e interfaz del juego.">
+                        <div class="carrusel-slide" data-catcap="interfaces">
+                            <img src="assets/images/screenshots/captura1.png" alt="Menú Principal e Interfaz" class="abrir-popup" data-foto="assets/images/screenshots/captura1.png" data-texto="Interfaces: Diseño limpio y colorido del menú principal e interfaz del juego.">
                             <div class="carrusel-caption">
-                                <span class="cap-badge">INTERFACES</span>
+                                <span class="micro-label">Interfaces</span>
                                 <h4>Interfaz Principal y HUD de Territorio</h4>
                             </div>
                         </div>
                     </div>
 
-                    <button class="carrusel-nav next" id="carrusel-next" aria-label="Siguiente captura">&#10095;</button>
+                    <button type="button" class="carrusel-nav next" id="carrusel-next" aria-label="Siguiente captura">&#10095;</button>
                 </div>
 
                 <div class="carrusel-dots" id="carrusel-dots"></div>
             </div>
 
-            <!--PITCH  + FICHA TÉCNICA -->
+            <!-- PITCH + FICHA TÉCNICA -->
             <div class="contenedor-tarjetas">
                 <article class="tarjeta tilt-card revelar">
-                    <div class="badge-tarjeta">EL CONCEPTO</div>
+                    <span class="micro-label">El concepto</span>
                     <h3>Pitch</h3>
                     <p><strong>Split Lands</strong> es un frenético <em>party game</em> competitivo 2D en vista <em>top-down</em> para 2 jugadores locales. El escenario comienza dividido entre dos biomas rivales separados.</p>
-                    <p><strong>Objetivo:</strong> Pintar y conquistar el <strong>90% del mapa</strong> antes de que acaben los <strong>3 minutos</strong> combinando tus 3 habilidades con los objetos que suelta la fauna salvaje.</p>
+                    <p><strong>Objetivo:</strong> Pintar y conquistar el <strong>90% del mapa</strong> —o tener más porcentaje que el rival al acabar los <strong>3 minutos</strong>— combinando tus 3 habilidades con los objetos que suelta la fauna salvaje.</p>
                 </article>
 
                 <article class="tarjeta tilt-card revelar">
-                    <div class="badge-tarjeta">ESPECIFICACIONES</div>
+                    <span class="micro-label">Especificaciones</span>
                     <h3>Ficha Técnica</h3>
-                    <div class="ficha-tecnica-tabla">
+                    <dl class="ficha-tecnica-dl">
                         <div class="spec-row">
-                            <span class="spec-label">Título y Género</span>
-                            <span class="spec-val">Split Lands · Party Game / Arcade Competitivo 2D</span>
+                            <dt>Título y Género</dt>
+                            <dd>Split Lands · Party Game / Arcade Competitivo 2D</dd>
                         </div>
                         <div class="spec-row">
-                            <span class="spec-label">Motor y Lenguaje</span>
-                            <span class="spec-val">Unity Engine (2D URP) · Programación en C#</span>
+                            <dt>Motor y Lenguaje</dt>
+                            <dd>Unity Engine (2D URP) · Programación en C#</dd>
                         </div>
                         <div class="spec-row">
-                            <span class="spec-label">Arquitectura e IA</span>
-                            <span class="spec-val">Modular · Máquinas de Estados Finitos (FSM)</span>
+                            <dt>Arquitectura e IA</dt>
+                            <dd>Modular · Máquinas de Estados Finitos (FSM)</dd>
                         </div>
                         <div class="spec-row">
-                            <span class="spec-label">Jugadores y Cámara</span>
-                            <span class="spec-val">2 Jugadores Local (1v1) · Pantalla Única Top-Down</span>
+                            <dt>Jugadores y Cámara</dt>
+                            <dd>2 Jugadores Local (1v1) · Pantalla Única Top-Down</dd>
                         </div>
                         <div class="spec-row">
-                            <span class="spec-label">Rendimiento Objetivo</span>
-                            <span class="spec-val">1920x1080p · 60 FPS estables en WebGL y PC</span>
+                            <dt>Rendimiento Objetivo</dt>
+                            <dd>1920x1080p · 60 FPS estables en WebGL y PC</dd>
                         </div>
                         <div class="spec-row">
-                            <span class="spec-label">Plataformas</span>
-                            <span class="spec-val">Web (Itch.io HTML5), PC Windows y Nintendo Switch</span>
+                            <dt>Plataformas</dt>
+                            <dd>Web (Itch.io HTML5), PC Windows y Nintendo Switch</dd>
                         </div>
-                    </div>
+                    </dl>
                 </article>
             </div>
         </div>
-        
     </section>
 
     <!-- 3. PERSONAJES INTERACTIVOS -->
-    <section id="personajes" class="seccion-clara" style="background-image: url('assets/images/backgrounds/beach.png');">
+    <section id="personajes" class="seccion-ilustrada" style="background-image: url('assets/images/backgrounds/beach.png');">
         <div class="seccion-overlay clara"></div>
         <div class="contenedor-seccion">
-            <h1 class="revelar">Representantes de los Biomas</h1>
+            <h2 class="titulo-seccion revelar">Representantes de los Biomas</h2>
             <p class="lead-seccion revelar">Selecciona a tu personaje: cada uno posee estadísticas, personalidad y un set de 3 habilidades adaptado a tu estilo de juego.</p>
 
-            <!-- Pestañas para elegir el que ver con miniatura del personaje -->
-            <div class="tabs-personajes revelar" role="tablist">
-                <button class="tab-btn active" data-char="bubble" role="tab">
-                    <img src="assets/images/characters/bubble.png" alt="Bubble"> Bubble (Ajolote)
+            <div class="tabs-personajes revelar" role="tablist" aria-label="Personajes de Split Lands">
+                <button type="button" class="tab-btn active" data-char="bubble" role="tab" aria-selected="true" aria-controls="ficha-personaje">
+                    <img src="assets/images/characters/bubble.png" alt=""> Bubble (Ajolote)
                 </button>
-                <button class="tab-btn" data-char="robin" role="tab">
-                    <img src="assets/images/characters/robin.png" alt="Robin"> Robin (Zorro)
+                <button type="button" class="tab-btn" data-char="robin" role="tab" aria-selected="false" aria-controls="ficha-personaje">
+                    <img src="assets/images/characters/robin.png" alt=""> Robin (Zorro)
                 </button>
-                <button class="tab-btn" data-char="tuqui" role="tab">
-                    <img src="assets/images/characters/tuqui.png" alt="Tuqui"> Tuqui (Tucán)
+                <button type="button" class="tab-btn" data-char="tuqui" role="tab" aria-selected="false" aria-controls="ficha-personaje">
+                    <img src="assets/images/characters/tuqui.png" alt=""> Tuqui (Tucán)
                 </button>
-                <button class="tab-btn" data-char="fluflu" role="tab">
-                    <img src="assets/images/characters/fluflu.png" alt="Fluflu"> Fluflu (Polilla)
+                <button type="button" class="tab-btn" data-char="fluflu" role="tab" aria-selected="false" aria-controls="ficha-personaje">
+                    <img src="assets/images/characters/fluflu.png" alt=""> Fluflu (Polilla)
                 </button>
             </div>
 
-            <!-- Ficha con imagen del personaje a la izquierda -->
-            <div class="ficha-personaje revelar" id="ficha-personaje">
+            <div class="ficha-personaje revelar" id="ficha-personaje" role="tabpanel">
                 <div class="retrato-box">
-                    <div class="halo-bioma"></div>
                     <img id="char-img" src="assets/images/characters/bubble.png" alt="Imagen de Bubble" class="char-render">
                     <span class="ficha-bioma" id="char-bioma">Bioma: Playa · Anfibio</span>
                 </div>
 
                 <div class="ficha-info">
                     <div class="ficha-header">
-                        <h2 id="char-nombre">BUBBLE</h2>
+                        <h3 id="char-nombre">BUBBLE</h3>
                         <p class="ficha-personalidad" id="char-personalidad">Personalidad: Inquieto, escurridizo y desafiante.</p>
                     </div>
-                    <p id="char-desc">Especialista en movilidad. Se desplaza a gran velocidad por la arena pintando terreno a su paso y controlando la trayectoria de sus proyectiles.</p>
+                    <p id="char-desc">Especialista en movilidad acuática. Se desplaza a gran velocidad por la arena pintando terreno a su paso y guiando la trayectoria de regreso de sus proyectiles.</p>
 
                     <div class="stats-barras">
                         <div class="stat-row">
@@ -295,17 +298,17 @@
 
                 <div class="ficha-habilidades">
                     <div class="skill-card">
-                        <span class="skill-tipo">HABILIDAD BÁSICA</span>
+                        <span class="skill-tipo">Habilidad básica</span>
                         <h4 id="char-basica-titulo">Salpicadura Lineal</h4>
                         <p id="char-basica-desc">Ataque rápido, alargado y fino hacia el frente que pinta huecos estratégicos en el terreno rival o recoge objetos cercanos.</p>
                     </div>
                     <div class="skill-card">
-                        <span class="skill-tipo">HABILIDAD ESPECIAL</span>
+                        <span class="skill-tipo">Habilidad especial</span>
                         <h4 id="char-especial-titulo">Búmeran Acuático</h4>
                         <p id="char-especial-desc">Lanza un proyectil en forma de bumerán que pinta el suelo y daña al enemigo. Segundos después, regresa siguiendo el movimiento de Bubble.</p>
                     </div>
                     <div class="skill-card ulti">
-                        <span class="skill-tipo">HABILIDAD DEFINITIVA (ULTI)</span>
+                        <span class="skill-tipo">Habilidad definitiva (Ulti)</span>
                         <h4 id="char-ulti-titulo">Vórtice de Remolinos</h4>
                         <p id="char-ulti-desc">Invoca un círculo de remolinos a su alrededor que se mueven con él, pintando todo a su paso y explotando burbujas.</p>
                     </div>
@@ -314,138 +317,169 @@
         </div>
     </section>
 
-    <!-- 4. OBJETOS -->
-    <section id="arsenal" class="seccion-oscura" style="background-image: url('assets/images/backgrounds/jungle.jpg');">
-        <div class="seccion-overlay"></div>
+    <!-- 4. OBJETOS (Fondo plano; 25 objetos del GDD en 5 categorías) -->
+    <section id="arsenal" class="seccion-plana oscura">
         <div class="contenedor-seccion">
-            <h1 class="revelar">Objetos y Controles</h1>
-            <p class="lead-seccion revelar">Filtra los objetos que transportan los animales por el mapa y consulta el sistema de controles adaptativos.</p>
+            <h2 class="titulo-seccion revelar">Objetos</h2>
+            <p class="lead-seccion revelar">Filtra los 25 objetos que transportan los animales por el mapa según su categoría.</p>
 
-            <!-- Botones para seleccionar los filtros de objetos-->
-            <div class="filtros-objetos revelar">
-                <button class="filtro-btn active" data-categoria="todos">Todos (20)</button>
-                <button class="filtro-btn" data-categoria="pintar"><span class="dot-cat c-pintar"></span> Pintar Terreno</button>
-                <button class="filtro-btn" data-categoria="entorpecer"><span class="dot-cat c-entorpecer"></span> Entorpecer Rival</button>
-                <button class="filtro-btn" data-categoria="fauna"><span class="dot-cat c-fauna"></span> Fauna y Eventos</button>
-                <button class="filtro-btn" data-categoria="clima"><span class="dot-cat c-clima"></span> Climáticos</button>
-                <button class="filtro-btn" data-categoria="aturdir"><span class="dot-cat c-aturdir"></span> Aturdir (3 Vidas)</button>
+            <div class="filtros-objetos revelar" role="group" aria-label="Filtros de objetos">
+                <button type="button" class="filtro-btn active" data-categoria="todos" aria-pressed="true">Todos (25)</button>
+                <button type="button" class="filtro-btn" data-categoria="pintar" aria-pressed="false"><span class="dot-cat c-pintar"></span> Pintar Terreno</button>
+                <button type="button" class="filtro-btn" data-categoria="aturdir" aria-pressed="false"><span class="dot-cat c-aturdir"></span> Aturdir al Rival</button>
+                <button type="button" class="filtro-btn" data-categoria="potenciar" aria-pressed="false"><span class="dot-cat c-potenciar"></span> Potenciar</button>
+                <button type="button" class="filtro-btn" data-categoria="entorpecer" aria-pressed="false"><span class="dot-cat c-entorpecer"></span> Entorpecer al Rival</button>
+                <button type="button" class="filtro-btn" data-categoria="otros" aria-pressed="false"><span class="dot-cat c-otros"></span> Otros</button>
             </div>
 
-            <!-- Lista de todos los objetos -->
-             <!--a falta de poner imagenes del juego del objeto(en desarrollo)-->
-            <div class="grid-objetos revelar" id="grid-objetos">
-                <div class="item-card" data-categoria="pintar">
-                    <div class="item-badge badge-pintar">PINTURA · ÁREA</div>
+            <!-- Arranca mostrando 10 destacados (2 por categoría); el botón despliega los 25 -->
+            <div class="grid-objetos modo-resumen revelar" id="grid-objetos">
+                <!-- Pintar terreno (5) -->
+                <article class="item-card" data-categoria="pintar">
+                    <span class="item-cat"><span class="dot-cat c-pintar"></span> Pintar terreno</span>
                     <h4>Bomb-a</h4>
-                    <p>Explota pintando un gran área circular alrededor del punto de impacto.</p>
-                </div>
-                <div class="item-card" data-categoria="pintar">
-                    <div class="item-badge badge-pintar">PINTURA · CONO</div>
-                    <h4>Cañón Discreto</h4>
-                    <p>Pinta una amplia zona en cono frente al jugador (de discreto solo tiene el nombre).</p>
-                </div>
-                <div class="item-card" data-categoria="pintar">
-                    <div class="item-badge badge-pintar">PINTURA · 3 CARGAS</div>
+                    <p>Explota pintando un área alrededor de la bomba.</p>
+                </article>
+                <article class="item-card" data-categoria="pintar">
+                    <span class="item-cat"><span class="dot-cat c-pintar"></span> Pintar terreno</span>
                     <h4>Pistola Torpedo</h4>
-                    <p>Cuenta con hasta 3 disparos que estallan en círculo al tocar los límites exteriores del mapa.</p>
-                </div>
-                <div class="item-card" data-categoria="pintar">
-                    <div class="item-badge badge-pintar">PINTURA · AGENTE IA</div>
+                    <p>Dispara proyectiles que explotan al tocar un obstáculo y pintan en área. Cuenta con 5 disparos.</p>
+                </article>
+                <article class="item-card item-extra" data-categoria="pintar">
+                    <span class="item-cat"><span class="dot-cat c-pintar"></span> Pintar terreno</span>
                     <h4>Caracol de Tinta</h4>
-                    <p>Agente autónomo que avanza pintando el campo enemigo hasta que el rival se acerca a detenerlo.</p>
-                </div>
-                <div class="item-card" data-categoria="entorpecer">
-                    <div class="item-badge badge-entorpecer">SABOTAJE · INFILTRACIÓN</div>
-                    <h4>Taladro Minero</h4>
-                    <p>Permite cruzar temporalmente la frontera hacia el terreno enemigo para robarle objetos.</p>
-                </div>
-                <div class="item-card" data-categoria="entorpecer">
-                    <div class="item-badge badge-entorpecer">SABOTAJE · SLOW</div>
-                    <h4>Panal de Abejas</h4>
-                    <p>Libera un enjambre en territorio rival que ralentiza drásticamente el movimiento del oponente.</p>
-                </div>
-                <div class="item-card" data-categoria="entorpecer">
-                    <div class="item-badge badge-entorpecer">SABOTAJE · ANCLAJE</div>
-                    <h4>Lanza Tornados</h4>
-                    <p>Genera un vórtice que ancla al rival e impide que pueda alejarse de esa zona.</p>
-                </div>
-                <div class="item-card" data-categoria="entorpecer">
-                    <div class="item-badge badge-entorpecer">SABOTAJE · CONTROLES</div>
-                    <h4>Zumo Mágico Feliz</h4>
-                    <p>Invierte los controles de dirección del jugador rival durante varios segundos de caos total.</p>
-                </div>
-                <div class="item-card" data-categoria="entorpecer">
-                    <div class="item-badge badge-entorpecer">SABOTAJE · BLOQUEO</div>
-                    <h4>Jaula de Cristal</h4>
-                    <p>Encierra temporalmente al enemigo dentro del perímetro en el que se encontraba.</p>
-                </div>
-                <div class="item-card" data-categoria="fauna">
-                    <div class="item-badge badge-fauna">FAUNA · EXCAVACIÓN</div>
-                    <h4>Pala Improvisada</h4>
-                    <p>Desentierra un objeto aleatorio cuya rareza mejora según la zona excavada.</p>
-                </div>
-                <div class="item-card" data-categoria="fauna">
-                    <div class="item-badge badge-fauna">FAUNA · INVOCACIÓN</div>
-                    <h4>Tótem del Rey Mono</h4>
-                    <p>El Rey Mono envía a sus secuaces a invadir el lado rival y robar sus objetos.</p>
-                </div>
-                <div class="item-card" data-categoria="fauna">
-                    <div class="item-badge badge-fauna">FAUNA · EVENTO</div>
-                    <h4>Fiesta de las Ardillas</h4>
-                    <p>Inunda el mapa de ardillas veloces cargadas de recursos. ¡Atrápalas si puedes!</p>
-                </div>
-                <div class="item-card" data-categoria="fauna">
-                    <div class="item-badge badge-fauna">FAUNA · CAPTURA</div>
-                    <h4>Trampa para Cangrejos</h4>
-                    <p>Detiene automáticamente a los cangrejos repartidores cuando pasan por tu territorio.</p>
-                </div>
-                <div class="item-card" data-categoria="fauna">
-                    <div class="item-badge badge-fauna">FAUNA · ATRACCIÓN</div>
-                    <h4>Lira del Océano</h4>
-                    <p>Cautiva con su música a los animalitos cercanos, haciendo que se acerquen a ti.</p>
-                </div>
-                <div class="item-card" data-categoria="fauna">
-                    <div class="item-badge badge-fauna">FAUNA · REPELENTE</div>
-                    <h4>Fruta Podrida</h4>
-                    <p>Espanta a todos los animales repartidores del campo enemigo durante un tiempo.</p>
-                </div>
-                <div class="item-card" data-categoria="clima">
-                    <div class="item-badge badge-clima">CLIMA · ESCUDO</div>
+                    <p>Va pintando el campo del otro jugador hasta que el rival se acerca a detenerlo.</p>
+                </article>
+                <article class="item-card item-extra" data-categoria="pintar">
+                    <span class="item-cat"><span class="dot-cat c-pintar"></span> Pintar terreno</span>
+                    <h4>Cañón Discreto</h4>
+                    <p>Pinta una zona en cono frente al jugador (en verdad no es discreto).</p>
+                </article>
+                <article class="item-card item-extra" data-categoria="pintar">
+                    <span class="item-cat"><span class="dot-cat c-pintar"></span> Pintar terreno</span>
+                    <h4>Bomb-AAA</h4>
+                    <p>Pinta un área grande y dispara varias Bomb-a en múltiples direcciones.</p>
+                </article>
+
+                <!-- Aturdir al rival (5) -->
+                <article class="item-card" data-categoria="aturdir">
+                    <span class="item-cat"><span class="dot-cat c-aturdir"></span> Aturdir al rival</span>
+                    <h4>Piedra</h4>
+                    <p>Se lanza hacia el rival y lo aturde durante un tiempo breve si le acierta.</p>
+                </article>
+                <article class="item-card" data-categoria="aturdir">
+                    <span class="item-cat"><span class="dot-cat c-aturdir"></span> Aturdir al rival</span>
+                    <h4>Concha Fuerte</h4>
+                    <p>Rebota por el mapa ignorando fronteras y deja aturdidos a los jugadores que golpea.</p>
+                </article>
+                <article class="item-card item-extra" data-categoria="aturdir">
+                    <span class="item-cat"><span class="dot-cat c-aturdir"></span> Aturdir al rival</span>
+                    <h4>Gran Roca</h4>
+                    <p>Se lanza hacia el rival pintando terreno a su paso y lo aturde durante un tiempo largo si le acierta.</p>
+                </article>
+                <article class="item-card item-extra" data-categoria="aturdir">
+                    <span class="item-cat"><span class="dot-cat c-aturdir"></span> Aturdir al rival</span>
+                    <h4>Catapulta de Sandías</h4>
+                    <p>Lanza varias sandías marcando dónde caerán en el campo enemigo; si impactan, inmovilizan o ralentizan.</p>
+                </article>
+                <article class="item-card item-extra" data-categoria="aturdir">
+                    <span class="item-cat"><span class="dot-cat c-aturdir"></span> Aturdir al rival</span>
+                    <h4>Caracol Inmortal</h4>
+                    <p>Avanza lentamente hacia el rival y, si lo toca, lo aturde durante un tiempo elevado.</p>
+                </article>
+
+                <!-- Potenciar (5) -->
+                <article class="item-card" data-categoria="potenciar">
+                    <span class="item-cat"><span class="dot-cat c-potenciar"></span> Potenciar</span>
+                    <h4>Zumo de Fresa</h4>
+                    <p>Aumenta la velocidad de movimiento del personaje.</p>
+                </article>
+                <article class="item-card" data-categoria="potenciar">
+                    <span class="item-cat"><span class="dot-cat c-potenciar"></span> Potenciar</span>
                     <h4>Lluvia de Zumo</h4>
-                    <p>Protege tu ecosistema haciendo que tu porcentaje de terreno no pueda menguar durante unos segundos.</p>
-                </div>
-                <div class="item-card" data-categoria="clima">
-                    <div class="item-badge badge-clima">CLIMA · VISIBILIDAD</div>
-                    <h4>Niebla Embotellada</h4>
-                    <p>Cubre toda la pantalla con una densa niebla que reduce la visibilidad de ambos jugadores.</p>
-                </div>
-                <div class="item-card" data-categoria="clima">
-                    <div class="item-badge badge-clima">CLIMA · CONGELACIÓN</div>
+                    <p>Empieza a llover zumo sobre tu terreno para que no pueda menguar durante unos segundos.</p>
+                </article>
+                <article class="item-card item-extra" data-categoria="potenciar">
+                    <span class="item-cat"><span class="dot-cat c-potenciar"></span> Potenciar</span>
+                    <h4>Zumo de Piña</h4>
+                    <p>Otorga resistencia frente al aturdimiento.</p>
+                </article>
+                <article class="item-card item-extra" data-categoria="potenciar">
+                    <span class="item-cat"><span class="dot-cat c-potenciar"></span> Potenciar</span>
+                    <h4>Aspiradora</h4>
+                    <p>Durante un tiempo, los objetos que tengas delante se verán atraídos hacia ti.</p>
+                </article>
+                <article class="item-card item-extra" data-categoria="potenciar">
+                    <span class="item-cat"><span class="dot-cat c-potenciar"></span> Potenciar</span>
+                    <h4>Zumo de Kiwi</h4>
+                    <p>Aumenta la velocidad de recarga de tus habilidades.</p>
+                </article>
+
+                <!-- Entorpecer al rival (5) -->
+                <article class="item-card" data-categoria="entorpecer">
+                    <span class="item-cat"><span class="dot-cat c-entorpecer"></span> Entorpecer</span>
+                    <h4>Panal de Abejas</h4>
+                    <p>Ralentiza el movimiento del otro jugador.</p>
+                </article>
+                <article class="item-card" data-categoria="entorpecer">
+                    <span class="item-cat"><span class="dot-cat c-entorpecer"></span> Entorpecer</span>
+                    <h4>Zumo Mágico Feliz</h4>
+                    <p>Invierte los controles del rival durante unos segundos.</p>
+                </article>
+                <article class="item-card item-extra" data-categoria="entorpecer">
+                    <span class="item-cat"><span class="dot-cat c-entorpecer"></span> Entorpecer</span>
+                    <h4>Fruta Podrida</h4>
+                    <p>Al lanzarla al rival, hace que los animalitos se alejen de él durante un tiempo.</p>
+                </article>
+                <article class="item-card item-extra" data-categoria="entorpecer">
+                    <span class="item-cat"><span class="dot-cat c-entorpecer"></span> Entorpecer</span>
+                    <h4>Jaula de Cristal</h4>
+                    <p>Impide que el enemigo se mueva más allá de la zona en la que estaba durante unos segundos.</p>
+                </article>
+                <article class="item-card item-extra" data-categoria="entorpecer">
+                    <span class="item-cat"><span class="dot-cat c-entorpecer"></span> Entorpecer</span>
                     <h4>Tormenta de Nieve</h4>
-                    <p>Desata una ventisca en el bioma rival que deja al enemigo congelado e inmóvil.</p>
-                </div>
-                <div class="item-card" data-categoria="clima">
-                    <div class="item-badge badge-clima">CLIMA · BLOQUEO</div>
-                    <h4>Sequía</h4>
-                    <p>Bloquea temporalmente la capacidad de pintar suelo para ambos jugadores.</p>
-                </div>
-                <div class="item-card" data-categoria="aturdir">
-                    <div class="item-badge badge-aturdir">ATURDIR · PROYECTIL</div>
-                    <h4>Concha Fuerte y Sandías</h4>
-                    <p>Proyectiles que ignoran fronteras o caen del cielo para restar las 3 vidas del rival y aturdirlo 5s.</p>
-                </div>
+                    <p>Nieva en el campo enemigo, reduciendo su velocidad de movimiento y de recarga de habilidades.</p>
+                </article>
+
+                <!-- Otros (5) -->
+                <article class="item-card" data-categoria="otros">
+                    <span class="item-cat"><span class="dot-cat c-otros"></span> Otros</span>
+                    <h4>Pala Improvisada</h4>
+                    <p>Desentierra un objeto aleatorio que siempre es de la rareza máxima.</p>
+                </article>
+                <article class="item-card" data-categoria="otros">
+                    <span class="item-cat"><span class="dot-cat c-otros"></span> Otros</span>
+                    <h4>Tótem del Rey Mono</h4>
+                    <p>El rey mono envía a sus secuaces a robar objetos del campo del otro jugador.</p>
+                </article>
+                <article class="item-card item-extra" data-categoria="otros">
+                    <span class="item-cat"><span class="dot-cat c-otros"></span> Otros</span>
+                    <h4>Ratonera</h4>
+                    <p>Se coloca en el suelo y aturde a los jugadores que la pisen. Si la toca un animal, desaparece.</p>
+                </article>
+                <article class="item-card item-extra" data-categoria="otros">
+                    <span class="item-cat"><span class="dot-cat c-otros"></span> Otros</span>
+                    <h4>Lira del Océano</h4>
+                    <p>Durante un tiempo, los animales se acercarán al jugador que la toque.</p>
+                </article>
+                <article class="item-card item-extra" data-categoria="otros">
+                    <span class="item-cat"><span class="dot-cat c-otros"></span> Otros</span>
+                    <h4>Fiesta de las Ardillas</h4>
+                    <p>Llena el campo de ardillas veloces cargadas de objetos; igual no te da tiempo a coger el que quieres.</p>
+                </article>
             </div>
 
-            
+            <button type="button" id="btn-ver-todos-objetos" class="btn-outline-ligero" aria-expanded="false" aria-controls="grid-objetos">Ver los 25 objetos</button>
         </div>
     </section>
 
-    <!-- 5. DEVLOG / HOJA DE RUTA -->
-    <section id="devlog" class="seccion-clara" style="background-image: url('assets/images/backgrounds/beach.png');">
-        <div class="seccion-overlay clara"></div>
+    <!-- 5. DEVLOG / HOJA DE RUTA (Fondo plano teal) -->
+    <section id="devlog" class="seccion-plana media">
         <div class="contenedor-seccion">
-            <h1 class="revelar">Devlog y Hoja de Ruta</h1>
+            <h2 class="titulo-seccion revelar">Devlog y Hoja de Ruta</h2>
             <p class="lead-seccion revelar">12 semanas de desarrollo ágil mediante Sprints y control de versiones en GitHub.</p>
+
             <div class="hilo-devlog revelar">
                 <div class="hilo-nodo completado">
                     <div class="nodo-circulo">1</div>
@@ -470,7 +504,7 @@
                     <div class="nodo-contenido">
                         <span class="hito-tag en-curso">SEMANAS 8 - 10 · VERSIÓN ACTUAL</span>
                         <h3>Hito 3: Versión Beta y Cierre de Contenido</h3>
-                        <p>Implementación completa de todo el arte 2D, menús de interfaz (Pantalla de Título, Selección 1v1, HUD con medidor en tiempo real, Pausa con esquema de controles, Victoria y Tienda In-Game). Flujo de escenas completo, congelación de nuevas funcionalidades para pulir el balance competitivo y optimización para navegador web.</p>
+                        <p>Implementación completa de todo el arte 2D, los <strong>4 personajes jugables</strong> y los menús de interfaz (Pantalla de Título, Selección 1v1, HUD con medidor en tiempo real, Pausa con esquema de controles, Victoria y Tienda In-Game con placeholder). Flujo de escenas completo, congelación de nuevas funcionalidades para pulir el balance competitivo y optimización para navegador web.</p>
                     </div>
                 </div>
 
@@ -486,16 +520,16 @@
         </div>
     </section>
 
-    <!-- 6. MARKETING Y REDES SOCIALES -->
-    <section id="marketing" class="seccion-oscura" style="background-image: url('assets/images/backgrounds/jungle.jpg');">
-        <div class="seccion-overlay"></div>
+    <!-- 6. MARKETING Y MODELO DE NEGOCIO (Fondo plano oscuro) -->
+    <section id="marketing" class="seccion-plana oscura">
         <div class="contenedor-seccion">
-            <h1 class="revelar">Marketing y Modelo de Negocio</h1>
+            <h2 class="titulo-seccion revelar">Marketing y Modelo de Negocio</h2>
             <p class="lead-seccion revelar">Estrategia comercial accesible, análisis competitivo visual y presencia activa en redes sociales.</p>
 
-            <div class="contenedor-tarjetas">
+            <!-- Fila 1: 2 tarjetas simétricas -->
+            <div class="grid-mkt-dos">
                 <article class="tarjeta tilt-card revelar">
-                    <div class="badge-tarjeta">AUDIENCIA</div>
+                    <span class="micro-label">Audiencia</span>
                     <h3>Público Objetivo</h3>
                     <p>Dirigido a jugadores casuales y grupos de amigos de <strong>8 a 35 años</strong> que buscan partidas locales rápidas y llenas de risas. Nos enfocamos en dos perfiles compradores:</p>
                     <ul class="lista-features">
@@ -504,66 +538,10 @@
                     </ul>
                 </article>
 
-                <!-- SIMILITUD Y COMPETENCIA-->
                 <article class="tarjeta tilt-card revelar">
-                    <div class="badge-tarjeta">BENCHMARK VISUAL</div>
-                    <h3>Juegos Similares y Comparativa</h3>
-                    <p class="texto-corto-mkt">Fusión inspirada en grandes referentes y ventaja competitiva directa:</p>
-
-                    <!-- Gráfica de Barras de Inspiración / Similitud -->
-                    <div class="grafica-similitud">
-                        <div class="sim-item">
-                            <div class="sim-label">
-                                <strong>Splatoon</strong> <small>(Conquista de territorio)</small>
-                                <span>90%</span>
-                            </div>
-                            <div class="sim-bar"><div class="sim-fill c-teal-bg" style="width: 90%;"></div></div>
-                        </div>
-                        <div class="sim-item">
-                            <div class="sim-label">
-                                <strong>Overcooked!</strong> <small>(Caos y eventos)</small>
-                                <span>75%</span>
-                            </div>
-                            <div class="sim-bar"><div class="sim-fill c-gold-bg" style="width: 75%;"></div></div>
-                        </div>
-                        <div class="sim-item">
-                            <div class="sim-label">
-                                <strong>Friday Night Funkin' / Animal Jam</strong> <small>(Estética 2D)</small>
-                                <span>65%</span>
-                            </div>
-                            <div class="sim-bar"><div class="sim-fill c-orange-bg" style="width: 65%;"></div></div>
-                        </div>
-                    </div>
-
-                    <!-- Comparativa Visual -->
-                    <div class="matriz-comparativa">
-                        <div class="matriz-header">
-                            <span>Criterio</span>
-                            <span class="destacado-col">Split Lands</span>
-                            <span>Otros Party</span>
-                        </div>
-                        <div class="matriz-row">
-                            <span>2 Jugadores en 1 Teclado</span>
-                            <span class="ok">✔ Sí</span>
-                            <span class="ko">✘ Exige mandos</span>
-                        </div>
-                        <div class="matriz-row">
-                            <span>Pantalla Única</span>
-                            <span class="ok">✔ 100% Visible</span>
-                            <span class="ko">✘ Cámara partida</span>
-                        </div>
-                        <div class="matriz-row">
-                            <span>Precio de Entrada</span>
-                            <span class="ok">✔ 9,99 € </span>
-                            <span class="ko">✘ 25 € - 40 €</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="tarjeta tilt-card revelar">
-                    <div class="badge-tarjeta">MONETIZACIÓN B2P</div>
+                    <span class="micro-label">Monetización B2P</span>
                     <h3>Estrategia, Plataformas y Precios</h3>
-                    <p>Modelo <strong>Buy-to-Play (B2P)</strong> reducido que fomenta la compra compartida, combinado con una <strong>Tienda In-Game</strong> de cosméticos y DLCs:</p>
+                    <p>Modelo <strong>Buy-to-Play (B2P)</strong> reducido que fomenta la compra compartida, combinado con una <strong>Tienda In-Game</strong> (presente como <em>placeholder</em> en la versión Beta) para cosméticos y DLCs:</p>
                     <div class="tabla-precios">
                         <div class="fila-precio">
                             <span class="concepto-precio">Juego Base (PC Windows / Switch Digital)</span>
@@ -582,31 +560,88 @@
                             <span class="etiqueta-precio">2,99 €</span>
                         </div>
                         <div class="fila-precio">
-                            <span class="concepto-precio">Versión Demo Web (Itch.io con Tienda)</span>
+                            <span class="concepto-precio">Versión Demo Web (Itch.io · Tienda placeholder)</span>
                             <span class="etiqueta-precio gratis">Gratuita</span>
                         </div>
                     </div>
                 </article>
             </div>
 
-            <!-- SECCIÓN DE IFRAMES DE REDES SOCIALES -->
+            <!-- Fila 2: Comparativa ancha en 2 columnas internas -->
+            <article class="tarjeta tarjeta-ancha tilt-card revelar">
+                <span class="micro-label">Benchmark visual</span>
+                <h3>Juegos Similares y Comparativa</h3>
+                <div class="mkt-benchmark-grid">
+                    <div>
+                        <p class="texto-suave-izq">Fusión inspirada en referentes claros de jugabilidad y dirección de arte:</p>
+                        <div class="grafica-similitud">
+                            <div class="sim-item">
+                                <div class="sim-label">
+                                    <span><strong>Splatoon</strong> <small>(Conquista de territorio)</small></span>
+                                    <span>90%</span>
+                                </div>
+                                <div class="sim-bar"><div class="sim-fill c-teal-bg" style="width: 90%;"></div></div>
+                            </div>
+                            <div class="sim-item">
+                                <div class="sim-label">
+                                    <span><strong>Overcooked!</strong> <small>(Caos y eventos)</small></span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="sim-bar"><div class="sim-fill c-gold-bg" style="width: 75%;"></div></div>
+                            </div>
+                            <div class="sim-item">
+                                <div class="sim-label">
+                                    <span><strong>Friday Night Funkin' / Animal Jam</strong> <small>(Estética 2D)</small></span>
+                                    <span>65%</span>
+                                </div>
+                                <div class="sim-bar"><div class="sim-fill c-orange-bg" style="width: 65%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="matriz-comparativa">
+                        <div class="matriz-header">
+                            <span>Criterio</span>
+                            <span>Split Lands</span>
+                            <span>Otros Party</span>
+                        </div>
+                        <div class="matriz-row">
+                            <span>2 Jugadores en 1 Teclado</span>
+                            <span class="ok">✔ Sí</span>
+                            <span class="ko">✘ Exige mandos</span>
+                        </div>
+                        <div class="matriz-row">
+                            <span>Pantalla Única</span>
+                            <span class="ok">✔ 100% Visible</span>
+                            <span class="ko">✘ Cámara partida</span>
+                        </div>
+                        <div class="matriz-row">
+                            <span>Precio de Entrada</span>
+                            <span class="ok">✔ 9,99 €</span>
+                            <span class="ko">✘ 25 € - 40 €</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Redes sociales incrustadas -->
             <div class="social-wall revelar">
-                <h3 class="subtitulo">Comunidad viva · Nuestras Publicaciones (slipteamdev)</h3>
-                <p>Sigue el día a día del desarrollo, avances de arte y tráilers directamente desde nuestras cuentas oficiales.</p>
+                <h3 class="subtitulo">Comunidad viva · @slipteamdev</h3>
+                <p class="texto-suave">Sigue el día a día del desarrollo, avances de arte y tráilers directamente desde nuestras cuentas oficiales.</p>
 
                 <div class="grid-embeds">
                     <div class="embed-card">
                         <div class="embed-header">
-                            <img src="assets/images/logos/instagram.png" alt="Instagram" width="28">
+                            <img src="assets/images/logos/instagram.png" alt="Instagram" width="26">
                             <span>@slipteamdev en Instagram</span>
-                            <a href="https://www.instagram.com/slipteamdev" target="_blank" class="btn-mini">Seguir</a>
+                            <a href="https://www.instagram.com/slipteamdev" target="_blank" rel="noopener noreferrer" class="btn-mini">Seguir</a>
                         </div>
-                        <iframe class="social-iframe" src="https://www.instagram.com/slipteamdev/embed" title="Instagram de Slip Team" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+                        <iframe class="social-iframe" src="https://www.instagram.com/slipteamdev/embed" title="Instagram de Slip Team"></iframe>
                     </div>
-                    <!-- Post incrustado de X (Twitter) -->
+
                     <div class="twitter-wrapper">
                         <blockquote class="twitter-tweet" data-theme="dark" data-align="center" data-cards="hidden">
-                            <p lang="es" dir="ltr">¡Hola mundo! 
+                            <p lang="es" dir="ltr">¡Hola mundo!
                             Somos Slip Team y venimos solucionaros el aburrimiento 😉
                             <br><br>
                             Recientemente conformamos un pequeño equipo indie para desarrollar un juego. ¡Seguidnos para estar al día en su desarrollo! 💪
@@ -616,76 +651,72 @@
                         </blockquote>
                         <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
                     </div>
-                    
                 </div>
             </div>
-            <div class="contenedor-tarjetas">
-                <br>
-                <h1 class="revelar">Nuestros Resultados y Feedback</h1>
-                <article class="tarjeta tilt-card revelar">
-                    <div class="badge-tarjeta">QA Y MÉTRICAS</div>
-                    <h3>Resultados y Feedback</h3>
-                    <ul class="lista-features">
-                        <li><strong>Accesibilidad Total:</strong> Implementación de teclas en el esquema <em>Arrows</em> para igualar la ergonomía con <em>WASD</em>, pausa en la barra espaciadora y selector de tamaño de fuente en el menú de Ajustes.</li>
-                        <li><strong>Balanceo Competitivo:</strong> Ajuste de los tiempos de recarga de las habilidades Definitivas según su impacto en el mapa y límite de inventario a un objeto para evitar el spameo.</li>
-                        <li><strong>Rendimiento Web y PC:</strong> 60 FPS estables con lectura visual inmediata de la frontera en formato de pantalla única.</li>
-                    </ul>
-                </article>
-            </div>
+
+            <!-- Resultados y Feedback fuera del flex de tarjetas -->
+            <h3 class="subtitulo revelar">Resultados y Feedback</h3>
+            <article class="tarjeta tarjeta-ancha tilt-card revelar">
+                <span class="micro-label">QA y métricas</span>
+                <ul class="lista-features lista-feedback">
+                    <li><strong>Accesibilidad Total:</strong> Implementación de teclas en el esquema <em>Arrows</em> para igualar la ergonomía con <em>WASD</em>, pausa en la barra espaciadora y selector de tamaño de fuente en el menú de Ajustes.</li>
+                    <li><strong>Balanceo Competitivo:</strong> Ajuste de los tiempos de recarga de las habilidades Definitivas según su impacto en el mapa y límite de inventario a un objeto para evitar el spameo.</li>
+                    <li><strong>Rendimiento Web y PC:</strong> 60 FPS estables con lectura visual inmediata de la frontera en formato de pantalla única.</li>
+                </ul>
+            </article>
         </div>
     </section>
 
-
     <!-- 7. SOBRE NOSOTROS -->
-    <section id="estudio" class="seccion-clara" style="background-image: url('assets/images/backgrounds/forest.jpg');">
-        <div class="seccion-overlay"></div>
+    <section id="estudio" class="seccion-ilustrada" style="background-image: url('assets/images/backgrounds/forest.jpg');">
+        <div class="seccion-overlay clara"></div>
         <div class="contenedor-seccion">
-            <h1 class="revelar">Sobre Nosotros · Slip Team</h1>
+            <h2 class="titulo-seccion revelar">Sobre Nosotros · Slip Team</h2>
             <p class="lead-seccion revelar">Un estudio indie multidisciplinar de 6 desarrolladores unidos por la creatividad, la diversión y el cuidado por el detalle.</p>
 
-            <h3 class="subtitulo revelar">Miembros del Equipo</h3>
+            <h3 class="subtitulo subtitulo-primero revelar">Miembros del Equipo</h3>
             <div class="grid-miembros revelar">
-                <div class="miembro">
+                <article class="miembro">
                     <img src="assets/images/members/angel.png" alt="Ángel">
                     <h4>Ángel</h4>
-                    <span class="rol-badge">Jefe de Programación y Arquitectura</span>
+                    <span class="rol-texto">Jefe de Programación y Arquitectura</span>
                     <p>Lidera las decisiones técnicas del software, la estructura modular en Unity y el repositorio.</p>
-                </div>
-                <div class="miembro">
+                </article>
+                <article class="miembro">
                     <img src="assets/images/members/lucas.png" alt="Lucas">
                     <h4>Lucas</h4>
-                    <span class="rol-badge">Programador, Jugabilidad y Audio</span>
+                    <span class="rol-texto">Programador, Jugabilidad y Audio</span>
                     <p>Implementación de mecánicas de combate, objetos interactivos y diseño sonoro.</p>
-                </div>
-                <div class="miembro">
+                </article>
+                <article class="miembro">
                     <img src="assets/images/members/miguel.png" alt="Miguel">
                     <h4>Miguel</h4>
-                    <span class="rol-badge">Programador y Jefe de Accesibilidad</span>
+                    <span class="rol-texto">Programador y Jefe de Accesibilidad</span>
                     <p>Sistemas de control adaptativos, integración de mecánicas y estándares de accesibilidad.</p>
-                </div>
-                <div class="miembro">
+                </article>
+                <article class="miembro">
                     <img src="assets/images/members/sara.png" alt="Sara">
                     <h4>Sara</h4>
-                    <span class="rol-badge">Jefa de Animación, Planificación e Interfaces</span>
+                    <span class="rol-texto">Jefa de Animación, Planificación e Interfaces</span>
                     <p>Diseño de escenarios, diseño de UI/UX y planificación de sprints e hitos del proyecto.</p>
-                </div>
-                <div class="miembro">
+                </article>
+                <article class="miembro">
                     <img src="assets/images/members/claudia.png" alt="Claudia">
                     <h4>Claudia</h4>
-                    <span class="rol-badge">Arte, Animación y Jefa de Narración</span>
+                    <span class="rol-texto">Arte, Animación y Jefa de Narración</span>
                     <p>Diseño de objetos, lore de los ecosistemas, estimación y apoyo en animación 2D e interfaces.</p>
-                </div>
-                <div class="miembro">
+                </article>
+                <article class="miembro">
                     <img src="assets/images/members/irene.png" alt="Irene">
                     <h4>Irene</h4>
-                    <span class="rol-badge">Jefa de Arte, Animación y Coordinación</span>
+                    <span class="rol-texto">Jefa de Arte, Animación y Coordinación</span>
                     <p>Dirección de arte 2D, diseño de personajes, coordinación del equipo y animación frame a frame.</p>
-                </div>
+                </article>
             </div>
 
             <div class="contenedor-tarjetas">
                 <article class="tarjeta tilt-card revelar">
-                    <div class="badge-tarjeta">IDENTIDAD DE MARCA</div>
+                    <span class="micro-label">Identidad de marca</span>
                     <h3>Misión, Visión y Valores</h3>
                     <p><strong>Nuestra Misión:</strong> Aportar a la industria videojuegos accesibles, vibrantes y llenos de energía que reúnan a amigos y familiares frente a una misma pantalla.</p>
                     <p><strong>Nuestra Visión:</strong> Consolidarnos como un estudio indie referente en <em>party games</em> multijugador en PC, Web y consolas.</p>
@@ -693,7 +724,7 @@
                 </article>
 
                 <article class="tarjeta tilt-card revelar">
-                    <div class="badge-tarjeta">ORIGEN</div>
+                    <span class="micro-label">Origen</span>
                     <h3>Historia del Proyecto</h3>
                     <p>¡Nuestro juego nació de un malentendido! Al constituir el estudio, un miembro del equipo pensó que nos llamábamos <strong><em>Split Team</em></strong> en lugar de <strong><em>Slip Team</em></strong>.</p>
                     <p>Aquella confusión encendió nuestra chispa creativa: decidimos convertir la división (<em>Split</em>) en nuestra mecánica central, dando vida a <strong>Split Lands</strong> y su guerra por pintar y conquistar la otra mitad de la pantalla.</p>
@@ -704,18 +735,17 @@
 
     <!-- POPUP PARA LAS CAPTURAS -->
     <div id="fondo-popup" class="oculto" role="dialog" aria-modal="true" aria-label="Vista ampliada de captura">
-        <span id="cerrar-popup" role="button" tabindex="0" aria-label="Cerrar">&times;</span>
+        <button type="button" id="cerrar-popup" aria-label="Cerrar">&times;</button>
         <img id="imagen-popup" src="" alt="Captura ampliada de Split Lands">
         <p id="texto-popup"></p>
     </div>
 
-    <!-- 8. CONTACTO Y REDES SOCIALES (Obligatorio) -->
+    <!-- 8. CONTACTO Y REDES SOCIALES -->
     <footer id="contacto">
         <div class="contenedor-seccion">
-            <h2 class="revelar">Contacto, Feedback y Redes Sociales</h2>
-            <p class="footer-sub revelar">¿Has probado la Beta de <strong>Split Lands</strong>, has encontrado un bug o tienes una idea para un objeto? ¡Escríbenos!</p>
+            <h2 class="titulo-seccion revelar">Contacto y Feedback</h2>
+            <p class="footer-sub revelar">¿Has probado la Beta de <strong>Split Lands</strong>, has encontrado un bug o tienes una idea para un objeto? Escríbenos.</p>
 
-            <!-- FORMULARIO INTERACTIVO DE PLAYTESTING Y CONTACTO -->
             <form id="form-contacto" class="form-split revelar">
                 <div class="form-grid">
                     <div class="form-grupo">
@@ -751,10 +781,9 @@
                     </div>
                 </div>
 
-                <!-- Control interactivo -->
                 <div class="form-grupo range-box">
                     <label for="nota-hype">
-                        Nivel de diversión con Split Lands: 
+                        Nivel de diversión con Split Lands:
                         <output id="valor-hype" for="nota-hype">10 / 10 — ¡Puro Caos!</output>
                     </label>
                     <input type="range" id="nota-hype" name="hype" min="1" max="10" value="10">
@@ -769,34 +798,32 @@
                     <button type="submit" class="btn-enviar-form">Enviar Mensaje a Slip Team</button>
                 </div>
 
-                <!-- Mensaje de confirmación -->
                 <div id="respuesta-form" class="respuesta-form oculto" role="status" aria-live="polite"></div>
             </form>
 
-            <!-- Correo y Redes Sociales -->
             <div class="email-box revelar">
                 <span id="email-texto">slipteamdev@gmail.com</span>
                 <button type="button" id="btn-copiar-email" class="btn-copiar">Copiar correo</button>
             </div>
 
             <div class="links revelar">
-                <a href="https://linktr.ee/slipteamdev" target="_blank" title="Linktree">
-                    <img src="assets/images/logos/linktree.png" alt="Linktree" width="50" height="auto">
+                <a href="https://linktr.ee/slipteamdev" target="_blank" rel="noopener noreferrer" title="Linktree">
+                    <img src="assets/images/logos/linktree.png" alt="Linktree" width="44">
                 </a>
-                <a href="https://x.com/slipteamdev" target="_blank" title="X / Twitter">
-                    <img src="assets/images/logos/x.webp" alt="Twitter" width="50" height="auto">
+                <a href="https://x.com/slipteamdev" target="_blank" rel="noopener noreferrer" title="X / Twitter">
+                    <img src="assets/images/logos/x.webp" alt="X / Twitter" width="44">
                 </a>
-                <a href="https://slipteam.itch.io" target="_blank" title="Itch.io">
-                    <img src="assets/images/logos/itch.webp" alt="Itch.io" width="50" height="auto">
+                <a href="https://slipteam.itch.io" target="_blank" rel="noopener noreferrer" title="Itch.io">
+                    <img src="assets/images/logos/itch.webp" alt="Itch.io" width="44">
                 </a>
-                <a href="https://www.instagram.com/slipteamdev" target="_blank" title="Instagram">
-                    <img src="assets/images/logos/instagram.png" alt="Instagram" width="50" height="auto">
+                <a href="https://www.instagram.com/slipteamdev" target="_blank" rel="noopener noreferrer" title="Instagram">
+                    <img src="assets/images/logos/instagram.png" alt="Instagram" width="44">
                 </a>
-                <a href="https://www.youtube.com/@SlipTeamDev" target="_blank" title="YouTube">
-                    <img src="assets/images/logos/youtube.webp" alt="YouTube" width="50" height="auto">
+                <a href="https://www.youtube.com/@SlipTeamDev" target="_blank" rel="noopener noreferrer" title="YouTube">
+                    <img src="assets/images/logos/youtube.webp" alt="YouTube" width="44">
                 </a>
-                <a href="https://github.com/slipteamdev" target="_blank" title="GitHub">
-                    <img src="assets/images/logos/github.png" alt="GitHub" width="50" height="auto">
+                <a href="https://github.com/slipteamdev" target="_blank" rel="noopener noreferrer" title="GitHub">
+                    <img src="assets/images/logos/github.png" alt="GitHub" width="44">
                 </a>
             </div>
 
